@@ -17,33 +17,45 @@
       --muted: rgba(244,241,232,.62);
       --font-display: "EB Garamond", serif;
       --font-correspondence: "IBM Plex Mono", monospace;
+      --earth: #e4d8c7;
+      --earth-ink: #302d28;
+      --transition-color: #4F8F8A;
+      --font-body: "Source Sans 3", sans-serif;
     }
 
     * { box-sizing: border-box; }
 
     body {
-      margin: 0;
-      min-height: 100svh;
-      background:
-        radial-gradient(
-          circle at 50% 65%,
-          rgba(79,143,138,.09),
-          transparent 45%
-        ),
-        linear-gradient(160deg,#090b12,#05060a 65%,#080810);
-      color: var(--ink);
-    }
+  margin: 0;
+  min-height: 100svh;
+  background: #05060a;
+  color: var(--ink);
+  overflow-x: clip;
+}
 
-    main {
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 100px 24px;
-      text-align: center;
-    }
+   .knowledge-entrance {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px;
+  text-align: center;
 
+  background:
+    radial-gradient(
+      circle at 50% 65%,
+      rgba(79,143,138,.09),
+      transparent 45%
+    ),
+    linear-gradient(
+      160deg,
+      #090b12,
+      #05060a 65%,
+      #080810
+    );
+}
     .eyebrow {
       font-family: var(--font-correspondence);
       font-size: .72rem;
@@ -68,27 +80,78 @@
       color: var(--muted);
     }
 
-    .status {
-      margin-top: 72px;
-      font-family: var(--font-correspondence);
-      font-size: .75rem;
-      color: var(--muted);
-    }
+   .knowledge-descent {
+  height: clamp(240px, 55svh, 600px);
+
+  background: linear-gradient(
+    to bottom,
+    #05060a 0%,
+    color-mix(
+      in srgb,
+      var(--transition-color) 45%,
+      #05060a
+    ) 30%,
+    color-mix(
+      in srgb,
+      var(--transition-color) 30%,
+      var(--earth)
+    ) 65%,
+    var(--earth) 100%
+  );
+}
+
+.knowledge-ground {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  background: var(--earth);
+  color: var(--earth-ink);
+  font-family: var(--font-body);
+}
+
+.knowledge-field {
+  position: relative;
+  width: min(1440px, 100%);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 80px);
+}
+    
   </style>
 <link rel="stylesheet" href="components/brand.css">
   <link rel="stylesheet" href="field-guide.css">
 </head>
 
 <body>
-  <main>
+ <main>
+
+  <section class="knowledge-entrance">
     <p class="eyebrow">GFNU / SOUTH</p>
+
     <h1>Explore Knowledge</h1>
+
     <p class="intro">
       A space for inquiries, observations,
       and things worth sharing.
     </p>
-    <p class="status">The collection is taking shape.</p>
-  </main>
+  </section>
+
+  <div class="knowledge-descent"
+       aria-hidden="true">
+  </div>
+
+  <section class="knowledge-ground"
+           aria-label="Knowledge collection">
+
+    <div class="knowledge-field">
+
+      <!-- Knowledge objects will inhabit this space. -->
+
+    </div>
+
+  </section>
+
+</main>
 
   <script src="field-guide.js"></script>
 </body>
