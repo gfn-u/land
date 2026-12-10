@@ -84,6 +84,10 @@
     #05060a 100%
   );
 }
+    .knowledge-entrance > * {
+  position: relative;
+  z-index: 1;
+}
     .eyebrow {
       font-family: var(--font-correspondence);
       font-size: .72rem;
@@ -109,7 +113,10 @@
     }
 
   .knowledge-descent {
-  height: clamp(320px, 70svh, 720px);
+  position: relative;
+  margin-top: -10svh;
+  height: clamp(650px, 135svh, 1500px);
+  pointer-events: none;
 
   background:
     radial-gradient(
@@ -119,8 +126,8 @@
     ),
     linear-gradient(
       to bottom,
-      #05060a 0%,
-      #090c11 12%,
+      transparent 0%,
+      rgba(9,12,17,.4) 12%,
       #242b2e 28%,
       #626966 46%,
       #a8a99e 64%,
