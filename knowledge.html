@@ -21,6 +21,9 @@
       --earth-ink: #302d28;
       --transition-color: #4F8F8A;
       --font-body: "Source Sans 3", sans-serif;
+      --x: 50%;
+      --y: 45%;
+      --orb-color: #695d9a;
     }
 
     * { box-sizing: border-box; }
@@ -31,6 +34,31 @@
   background: #05060a;
   color: var(--ink);
   overflow-x: clip;
+}
+    .page-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at var(--x) var(--y),
+    color-mix(
+      in srgb,
+      var(--orb-color) 20%,
+      transparent
+    ),
+    rgba(49,64,109,.09) 20%,
+    transparent 46%
+  );
+
+  transition: opacity .5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-glow {
+    display: none;
+  }
 }
 
    .knowledge-entrance {
@@ -44,17 +72,17 @@
   text-align: center;
 
   background:
-    radial-gradient(
-      circle at 50% 65%,
-      rgba(79,143,138,.09),
-      transparent 45%
-    ),
-    linear-gradient(
-      160deg,
-      #090b12,
-      #05060a 65%,
-      #080810
-    );
+  radial-gradient(
+    ellipse at 50% 45%,
+    rgba(79,143,138,.07),
+    transparent 50%
+  ),
+  linear-gradient(
+    to bottom,
+    #090b12 0%,
+    #05060a 85%,
+    #05060a 100%
+  );
 }
     .eyebrow {
       font-family: var(--font-correspondence);
@@ -80,24 +108,25 @@
       color: var(--muted);
     }
 
-   .knowledge-descent {
-  height: clamp(240px, 55svh, 600px);
+  .knowledge-descent {
+  height: clamp(320px, 70svh, 720px);
 
-  background: linear-gradient(
-    to bottom,
-    #05060a 0%,
-    color-mix(
-      in srgb,
-      var(--transition-color) 45%,
-      #05060a
-    ) 30%,
-    color-mix(
-      in srgb,
-      var(--transition-color) 30%,
-      var(--earth)
-    ) 65%,
-    var(--earth) 100%
-  );
+  background:
+    radial-gradient(
+      ellipse at 35% 65%,
+      rgba(197,182,157,.14),
+      transparent 55%
+    ),
+    linear-gradient(
+      to bottom,
+      #05060a 0%,
+      #090c11 12%,
+      #242b2e 28%,
+      #626966 46%,
+      #a8a99e 64%,
+      #d5cdbf 82%,
+      var(--earth) 100%
+    );
 }
 
 .knowledge-ground {
@@ -123,6 +152,7 @@
 </head>
 
 <body>
+  <div class="page-glow" aria-hidden="true"></div>
  <main>
 
   <section class="knowledge-entrance">
@@ -152,7 +182,53 @@
   </section>
 
 </main>
+<script>
+(function () {
 
+  const root = document.documentElement;
+
+  const colors = [
+    '#8FB8C7',
+    '#4F8F8A',
+    '#84966B',
+    '#B66F52',
+    '#D0A19A'
+  ];
+
+  const orbColor =
+    colors[Math.floor(Math.random() * colors.length)];
+
+  root.style.setProperty('--orb-color', orbColor);
+
+  if (!window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches) {
+
+    let tx = 50;
+    let ty = 45;
+    let x = 50;
+    let y = 45;
+
+    window.addEventListener('pointermove', e => {
+      tx = e.clientX / window.innerWidth * 100;
+      ty = e.clientY / window.innerHeight * 100;
+    }, { passive: true });
+
+    function breathe() {
+      x += (tx - x) * .025;
+      y += (ty - y) * .025;
+
+      root.style.setProperty('--x', x + '%');
+      root.style.setProperty('--y', y + '%');
+
+      requestAnimationFrame(breathe);
+    }
+
+    requestAnimationFrame(breathe);
+  }
+
+})();
+</script>
   <script src="field-guide.js"></script>
 </body>
 </html>
