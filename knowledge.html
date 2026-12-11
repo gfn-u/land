@@ -60,6 +60,9 @@
     display: none;
   }
 }
+html {
+  scroll-behavior: smooth;
+}
 
    .knowledge-entrance {
   position: relative;
@@ -112,6 +115,30 @@
       color: var(--muted);
     }
 
+    .knowledge-symbol {
+  display: block;
+  width: clamp(48px, 6vw, 80px);
+  margin-top: clamp(32px, 6svh, 80px);
+
+  opacity: .48;
+  cursor: pointer;
+
+  transition:
+    opacity 1.5s ease,
+    transform 1.5s ease;
+}
+
+.knowledge-symbol img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.knowledge-symbol:hover,
+.knowledge-symbol:focus-visible {
+  opacity: 1;
+  transform: scale(1.06);
+}
   .knowledge-descent {
   position: relative;
   margin-top: -10svh;
@@ -152,7 +179,15 @@
   margin-inline: auto;
   padding: clamp(24px, 5vw, 80px);
 }
-    
+   @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .knowledge-symbol {
+    transition: none;
+  }
+} 
   </style>
 <link rel="stylesheet" href="components/brand.css">
   <link rel="stylesheet" href="field-guide.css">
@@ -161,24 +196,34 @@
 <body>
   <div class="page-glow" aria-hidden="true"></div>
  <main>
+<section class="knowledge-entrance">
+  <p class="eyebrow">GFNU / SOUTH</p>
 
-  <section class="knowledge-entrance">
-    <p class="eyebrow">GFNU / SOUTH</p>
+  <h1>Explore Knowledge</h1>
 
-    <h1>Explore Knowledge</h1>
+  <p class="intro">
+    A space for inquiries, observations,
+    and things worth sharing.
+  </p>
 
-    <p class="intro">
-      A space for inquiries, observations,
-      and things worth sharing.
-    </p>
-  </section>
+  <a class="knowledge-symbol"
+     href="#knowledge-field"
+     aria-label="Enter the knowledge field">
+
+    <img src="assets/logo/gfnu-logo-white.png"
+         alt="">
+
+  </a>
+
+</section>
 
   <div class="knowledge-descent"
        aria-hidden="true">
   </div>
 
-  <section class="knowledge-ground"
-           aria-label="Knowledge collection">
+<section class="knowledge-ground"
+         id="knowledge-field"
+         aria-label="Knowledge collection">
 
     <div class="knowledge-field">
 
