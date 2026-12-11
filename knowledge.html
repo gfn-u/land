@@ -61,7 +61,7 @@
   }
 }
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
    .knowledge-entrance {
@@ -128,10 +128,16 @@ html {
     transform 1.5s ease;
 }
 
-.knowledge-symbol img {
+.knowledge-symbol span {
   display: block;
-  width: 100%;
-  height: auto;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.knowledge-symbol {
+  text-decoration: none;
 }
 
 .knowledge-symbol:hover,
@@ -206,14 +212,13 @@ html {
     and things worth sharing.
   </p>
 
-  <a class="knowledge-symbol"
-     href="#knowledge-field"
-     aria-label="Enter the knowledge field">
+ <a class="knowledge-symbol"
+   href="#knowledge-field"
+   aria-label="Enter the knowledge field">
 
-    <img src="assets/logo/gfnu-logo-white.png"
-         alt="">
+  <span aria-hidden="true">⧈</span>
 
-  </a>
+</a>
 
 </section>
 
@@ -279,6 +284,68 @@ html {
     requestAnimationFrame(breathe);
   }
 
+})();
+</script>
+  <script>
+(() => {
+  const symbol = document.querySelector(".knowledge-symbol");
+  const field = document.getElementById("knowledge-field");
+
+  symbol.addEventListener("click", event => {
+    if (window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches) return;
+
+    event.preventDefault();
+
+    const start = window.scrollY;
+    const destination =
+      field.getBoundingClientRect().top + start;
+
+    const distance = destination - start;
+    const duration = 4500;
+
+    let startTime = null;
+    let cancelled = false;
+
+    function cancel() {
+      cancelled = true;
+    }
+
+    window.addEventListener("wheel", cancel, {
+      passive: true,
+      once: true
+    });
+
+    window.addEventListener("touchstart", cancel, {
+      passive: true,
+      once: true
+    });
+
+    function descend(time) {
+      if (startTime === null) startTime = time;
+
+      const progress = Math.min(
+        (time - startTime) / duration, 1
+      );
+
+      const eased =
+        (1 - Math.cos(Math.PI * progress)) / 2;
+
+      if (!cancelled) {
+        window.scrollTo(0, start + distance * eased);
+      }
+
+      if (progress < 1 && !cancelled) {
+        requestAnimationFrame(descend);
+      } else {
+        window.removeEventListener("wheel", cancel);
+        window.removeEventListener("touchstart", cancel);
+      }
+    }
+
+    requestAnimationFrame(descend);
+  });
 })();
 </script>
   <script src="field-guide.js"></script>
