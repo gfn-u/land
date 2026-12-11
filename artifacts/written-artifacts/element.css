@@ -7,14 +7,15 @@
 */
 
 .written-artifact {
-  --written-paper: #eee8dc;
-  --written-ink: #302d28;
-  --written-cover: #25282c;
-  --written-cover-ink: #f4f1e8;
+ --written-paper: var(--gfn-cream);
+--written-ink: var(--gfn-ink);
+--written-cover: var(--gfn-surface-dark);
+--written-cover-ink: var(--gfn-paper);
 
-  --written-display: "EB Garamond", serif;
-  --written-body: "EB Garamond", serif;
-  --written-mono: "IBM Plex Mono", monospace;
+--written-display: var(--gfn-font-display);
+--written-body: var(--gfn-font-body);
+--written-mono: var(--gfn-font-mono);
+--written-ui: var(--gfn-font-ui);
 
   --written-reading-width: 580px;
   --written-cover-ratio: 2 / 3;
@@ -27,8 +28,8 @@
   background: var(--written-paper);
   color: var(--written-ink);
 
-  border: 1px solid rgba(37,34,31,.15);
-  border-radius: 12px;
+  border: 1px solid var(--gfn-border-light);
+border-radius: var(--gfn-radius);
   overflow: hidden;
 }
 
