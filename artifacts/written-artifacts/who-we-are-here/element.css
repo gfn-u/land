@@ -1,0 +1,65 @@
+/*
+  GFnU — Who We Are Here
+
+  Particular visual and compositional identity.
+  Inherits the shared written artifact format.
+*/
+
+.who-we-are-here {
+  --written-paper: #eee5d6;
+  --written-ink: #302d28;
+
+  --written-cover: #10131b;
+  --written-cover-ink: #f4f1e8;
+
+  --written-cover-ratio: 2 / 3;
+  --written-reading-width: 680px;
+}
+
+/* Provisional cover */
+
+.who-we-are-here .written-cover {
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(182,111,82,.18),
+      transparent 55%
+    ),
+    var(--written-cover);
+}
+
+/* Reading rhythm */
+
+.who-we-are-here .written-prose > p:first-child::first-letter {
+  float: left;
+  font-size: 3.8em;
+  line-height: .85;
+  margin: .08em .12em 0 0;
+}
+
+.who-we-are-here .written-prose p.written-pause {
+  margin-top: clamp(40px, 8svh, 100px);
+}
+
+/* The three truths */
+
+.tale-three-truths {
+  margin-block: clamp(48px, 10svh, 120px);
+
+  font-size: 1.25em;
+  line-height: 1.5;
+}
+
+.tale-three-truths p {
+  margin-bottom: 2em;
+}
+
+/* The closing passage */
+
+.who-we-are-here .tale-closing {
+  margin-top: 80px;
+
+  text-align: center;
+  font-size: 1.3em;
+  line-height: 1.5;
+}
