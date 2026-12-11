@@ -29,31 +29,7 @@ async function loadArtifacts() {
         }
 
         slot.innerHTML = await response.text();
-// Communicate the artifact's spatial preferences
-// to its hosting slot.
 
-const element = slot.firstElementChild;
-
-if (element) {
-  const styles = getComputedStyle(element);
-
-  const preferences = [
-    "--artifact-preferred-min-width",
-    "--artifact-preferred-width",
-    "--artifact-preferred-max-width",
-    "--artifact-preferred-expanded-width"
-  ];
-
-  preferences.forEach(property => {
-    const value = styles
-      .getPropertyValue(property)
-      .trim();
-
-    if (value) {
-      slot.style.setProperty(property, value);
-    }
-  });
-}
         slot.dispatchEvent(
           new CustomEvent("artifact:loaded", {
             bubbles: true,
