@@ -80,94 +80,32 @@
     preferredPosition,
     spatialPosition
   };
-// Inhabit the field.
+ // Inhabit the field through the shared scrapbook.
 
-const coordinator = createArtifactCoordinator(field);
+  const collection = field.querySelector(".scrapbook");
 
-function inhabitField() {
+  if (!collection) return;
 
-  const slots = field.querySelectorAll(
-    ".knowledge-slot[data-artifact]"
-  );
+  const coordinator = createArtifactCoordinator(collection);
 
-  slots.forEach(slot => {
+  function inhabitField() {
 
-    const affinities = {
-      making: slot.dataset.making,
-      relating: slot.dataset.relating,
-      understanding: slot.dataset.understanding
-    };
-
-    const position = preferredPosition(affinities);
-
-    slot.style.setProperty(
-      "--object-x",
-      `${position.x * 100}%`
+    const slots = collection.querySelectorAll(
+      ".scrapbook-slot[data-artifact]"
     );
 
-    slot.style.setProperty(
-      "--object-y",
-      `${position.y * 100}%`
-    );
+    slots.forEach(slot => {
 
-    coordinator.register(slot);
+      coordinator.register(slot);
 
-  });
+    });
 
-}
+  }
 
-document.addEventListener(
-  "artifacts:ready",
-  inhabitField,
-  { once: true }
-);
-
-// Observe changes in the state of the field.
-
-let expandedSlot = null;
-
-const observer = new MutationObserver(() => {
-
-  const current = field.querySelector(
-    ".knowledge-slot.is-expanded"
+  document.addEventListener(
+    "artifacts:ready",
+    inhabitField,
+    { once: true }
   );
 
-  if (current === expandedSlot) return;
-
-  const previous = expandedSlot;
-
-  expandedSlot = current;
-
-  field.classList.toggle(
-    "has-expanded-artifact",
-    Boolean(current)
-  );
-
-  requestAnimationFrame(() => {
-
-    if (current) {
-
-      current.scrollIntoView({
-        behavior: "instant",
-        block: "start"
-      });
-
-    } else if (previous) {
-
-      previous.scrollIntoView({
-        behavior: "instant",
-        block: "center"
-      });
-
-    }
-
-  });
-
-});
-
-observer.observe(field, {
-  subtree: true,
-  attributes: true,
-  attributeFilter: ["class"]
-});
 })();
