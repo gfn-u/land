@@ -194,12 +194,12 @@ html {
   top: var(--object-y, 50%);
 
   width: min(
-    90%,
-    clamp(
-      var(--object-min-width, 110px),
-      var(--object-preferred-width, 14%),
-      var(--object-max-width, 180px)
-    )
+  90%,
+  clamp(
+    var(--artifact-preferred-min-width, 110px),
+    var(--artifact-preferred-width, 14%),
+    var(--artifact-preferred-max-width, 180px)
+  )
   );
 
   transform: translate(-50%, -50%);
@@ -223,7 +223,10 @@ html {
   left: auto;
   top: auto;
 
-  width: min(100%, 700px);
+  width: min(
+  100%,
+  var(--artifact-preferred-expanded-width, 700px)
+);
   margin-inline: auto;
 
   transform: none;
@@ -289,18 +292,13 @@ html {
 
     <div class="knowledge-field">
 
-  <div
-    class="knowledge-slot"
-    data-artifact="written-artifacts/who-we-are-here"
-    data-making="0.20"
-    data-relating="0.35"
-    data-understanding="0.45"
-    style="
-  --object-min-width: 110px;
-  --object-preferred-width: 14%;
-  --object-max-width: 180px;
-"
-  ></div>
+ <div
+  class="knowledge-slot"
+  data-artifact="written-artifacts/who-we-are-here"
+  data-making="0.20"
+  data-relating="0.35"
+  data-understanding="0.45"
+></div>
 
 </div>
 
