@@ -7,13 +7,6 @@
 
 .who-we-are-here {
 
-  /* Spatial preferences */
-
-  --artifact-preferred-min-width: 150px;
-  --artifact-preferred-width: 20%;
-  --artifact-preferred-max-width: 260px;
-  --artifact-preferred-expanded-width: 900px;
-
   /* Visual identity */
 
   --written-paper: #eee5d6;
