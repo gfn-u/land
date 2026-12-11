@@ -88,11 +88,91 @@
 
   const coordinator = createArtifactCoordinator(collection);
 
+   // Orient artifacts without altering their scale.
+
+  function orientCollection(slots) {
+
+    const columns = 12;
+
+    const objects = slots.map(slot => {
+
+      const affinities = {
+        making: slot.dataset.making,
+        relating: slot.dataset.relating,
+        understanding: slot.dataset.understanding
+      };
+
+      const position = preferredPosition(affinities);
+
+      const span = Number(
+        getComputedStyle(slot)
+          .getPropertyValue("--artifact-column-span")
+          .trim()
+      );
+
+      return {
+        slot,
+        position,
+        span
+      };
+
+    });
+
+    // Establish vertical ordering.
+
+    objects.sort((a, b) =>
+      a.position.y - b.position.y ||
+      a.position.x - b.position.x
+    );
+
+    objects.forEach((object, index) => {
+
+      const { slot, position, span } = object;
+
+      slot.style.order = index;
+
+      // Preserve the artifact's allocated scale.
+
+      if (
+        !Number.isInteger(span) ||
+        span < 1 ||
+        span > columns
+      ) return;
+
+      // Find the nearest viable horizontal placement.
+
+      const preferredStart = Math.round(
+        position.x * columns - span / 2
+      ) + 1;
+
+      const start = Math.max(
+        1,
+        Math.min(
+          columns - span + 1,
+          preferredStart
+        )
+      );
+
+      slot.style.setProperty(
+        "--artifact-column",
+        `${start} / span ${span}`
+      );
+
+    });
+
+  }
+
+  // Inhabit the field.
+
   function inhabitField() {
 
-    const slots = collection.querySelectorAll(
-      ".scrapbook-slot[data-artifact]"
-    );
+    const slots = [
+      ...collection.querySelectorAll(
+        ".scrapbook-slot[data-artifact]"
+      )
+    ];
+
+    orientCollection(slots);
 
     slots.forEach(slot => {
 
