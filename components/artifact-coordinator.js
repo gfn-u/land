@@ -116,7 +116,11 @@
 
     }
 
-   if (activeSlot === slot) {
+  if (activeSlot === slot) {
+
+  if (slot.querySelector("[data-artifact-persistent]")) {
+    return;
+  }
 
   close();
 
