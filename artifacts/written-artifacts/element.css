@@ -1,0 +1,181 @@
+/*
+  GFnU — Written Artifacts
+
+  Shared reading and compositional format.
+  Individual works may establish their own
+  visual identity through local styles.
+*/
+
+.written-artifact {
+  --written-paper: #eee5d6;
+  --written-ink: #302d28;
+  --written-cover: #25282c;
+  --written-cover-ink: #f4f1e8;
+
+  --written-display: "EB Garamond", serif;
+  --written-body: "EB Garamond", serif;
+  --written-mono: "IBM Plex Mono", monospace;
+
+  --written-reading-width: 680px;
+  --written-cover-ratio: 2 / 3;
+
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* The contracted artifact */
+
+.written-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  aspect-ratio: var(--written-cover-ratio);
+  padding: clamp(20px, 5%, 48px);
+
+  background: var(--written-cover);
+  color: var(--written-cover-ink);
+
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.written-cover-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 24px;
+}
+
+.written-title {
+  margin: 0;
+
+  font-family: var(--written-display);
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.written-subtitle {
+  margin: 16px 0 0;
+
+  font-family: var(--written-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.4;
+
+  opacity: .75;
+}
+
+/* Expanded reading space */
+
+.written-manuscript {
+  width: 100%;
+  padding: clamp(24px, 6vw, 80px);
+
+  background: var(--written-paper);
+  color: var(--written-ink);
+
+  cursor: auto;
+}
+
+.written-manuscript[hidden] {
+  display: none;
+}
+
+.written-prose {
+  width: 100%;
+  max-width: var(--written-reading-width);
+  margin-inline: auto;
+
+  font-family: var(--written-body);
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.written-prose p {
+  margin: 0 0 1.5em;
+}
+
+/* Optional compositional elements */
+
+.written-pause {
+  margin-block: clamp(40px, 8svh, 100px);
+}
+
+.written-figure {
+  width: 100%;
+  margin: 3em auto;
+}
+
+.written-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.written-figure figcaption {
+  margin-top: 16px;
+
+  font-family: var(--written-mono);
+  font-size: .75rem;
+  line-height: 1.6;
+
+  opacity: .65;
+}
+
+.written-passage {
+  margin-block: 2em;
+
+  font-family: var(--written-display);
+  font-size: 1.4em;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Closing the reading experience */
+
+.written-ending {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 64px;
+  padding-bottom: 24px;
+}
+
+.written-ending button {
+  padding: 12px;
+
+  border: 0;
+  background: transparent;
+  color: inherit;
+
+  font-family: var(--written-display);
+  font-size: 2rem;
+
+  opacity: .5;
+  cursor: pointer;
+  transition: opacity .8s ease;
+}
+
+.written-ending button:hover,
+.written-ending button:focus-visible {
+  opacity: 1;
+}
+
+.written-artifact button[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .written-ending button {
+    transition: none;
+  }
+}
