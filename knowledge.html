@@ -189,7 +189,65 @@ html {
   html {
     scroll-behavior: auto;
   }
+/* Knowledge objects */
 
+.knowledge-slot {
+  position: absolute;
+
+  left: var(--object-x, 50%);
+  top: var(--object-y, 50%);
+
+  width: min(
+    90%,
+    clamp(
+      var(--object-min-width, 180px),
+      var(--object-preferred-width, 26%),
+      var(--object-max-width, 340px)
+    )
+  );
+
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.knowledge-slot > article {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Expanded reading space */
+
+.knowledge-field.has-expanded-artifact {
+  display: flow-root;
+}
+
+.knowledge-slot.is-expanded {
+  position: relative;
+
+  left: auto;
+  top: auto;
+
+  width: min(100%, 960px);
+  margin-inline: auto;
+
+  transform: none;
+  z-index: 5;
+}
+
+.knowledge-field.has-expanded-artifact
+.knowledge-slot:not(.is-expanded) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The cover becomes an opening page */
+
+.knowledge-slot.is-expanded .written-cover {
+  aspect-ratio: auto;
+  min-height: 320px;
+  padding: clamp(32px, 8vw, 100px);
+  cursor: auto;
+}
   .knowledge-symbol {
     transition: none;
   }
@@ -238,9 +296,20 @@ html {
 
     <div class="knowledge-field">
 
-      <!-- Knowledge objects will inhabit this space. -->
+  <div
+    class="knowledge-slot"
+    data-artifact="written-artifacts/who-we-are-here"
+    data-making="0.20"
+    data-relating="0.35"
+    data-understanding="0.45"
+    style="
+      --object-min-width: 180px;
+      --object-preferred-width: 26%;
+      --object-max-width: 340px;
+    "
+  ></div>
 
-    </div>
+</div>
 
   </section>
 
