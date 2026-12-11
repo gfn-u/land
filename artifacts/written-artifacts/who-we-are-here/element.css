@@ -9,7 +9,7 @@
   --written-paper: #eee5d6;
   --written-ink: #302d28;
 
-  --written-cover: #10131b;
+  --written-cover: var(--gfn-surface-dark);
   --written-cover-ink: #f4f1e8;
 
   --written-cover-ratio: 2 / 3;
@@ -19,13 +19,44 @@
 /* Provisional cover */
 
 .who-we-are-here .written-cover {
-  background:
-    radial-gradient(
-      ellipse at 50% 30%,
-      rgba(182,111,82,.18),
-      transparent 55%
+  background: var(--written-cover);
+  justify-content: flex-end;
+  padding-bottom: 12%;
+}
+
+.who-we-are-here .written-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 38%;
+  pointer-events: none;
+
+  background-image:
+    repeating-radial-gradient(
+      circle at 50% 30%,
+      transparent 0 11px,
+      var(--gfn-sky) 11px 11.6px,
+      transparent 11.6px 12px
     ),
-    var(--written-cover);
+    repeating-radial-gradient(
+      circle at 22% 65%,
+      transparent 0 11px,
+      var(--gfn-sky) 11px 11.6px,
+      transparent 11.6px 12px
+    ),
+    repeating-radial-gradient(
+      circle at 78% 65%,
+      transparent 0 11px,
+      var(--gfn-sky) 11px 11.6px,
+      transparent 11.6px 12px
+    );
+
+  opacity: .32;
+}
+
+.who-we-are-here .written-title,
+.who-we-are-here .written-subtitle {
+  position: relative;
+  z-index: 1;
 }
 
 /* Reading rhythm */
