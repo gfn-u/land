@@ -80,5 +80,94 @@
     preferredPosition,
     spatialPosition
   };
+// Inhabit the field.
 
+const coordinator = createArtifactCoordinator(field);
+
+function inhabitField() {
+
+  const slots = field.querySelectorAll(
+    ".knowledge-slot[data-artifact]"
+  );
+
+  slots.forEach(slot => {
+
+    const affinities = {
+      making: slot.dataset.making,
+      relating: slot.dataset.relating,
+      understanding: slot.dataset.understanding
+    };
+
+    const position = preferredPosition(affinities);
+
+    slot.style.setProperty(
+      "--object-x",
+      `${position.x * 100}%`
+    );
+
+    slot.style.setProperty(
+      "--object-y",
+      `${position.y * 100}%`
+    );
+
+    coordinator.register(slot);
+
+  });
+
+}
+
+document.addEventListener(
+  "artifacts:ready",
+  inhabitField,
+  { once: true }
+);
+
+// Observe changes in the state of the field.
+
+let expandedSlot = null;
+
+const observer = new MutationObserver(() => {
+
+  const current = field.querySelector(
+    ".knowledge-slot.is-expanded"
+  );
+
+  if (current === expandedSlot) return;
+
+  const previous = expandedSlot;
+
+  expandedSlot = current;
+
+  field.classList.toggle(
+    "has-expanded-artifact",
+    Boolean(current)
+  );
+
+  requestAnimationFrame(() => {
+
+    if (current) {
+
+      current.scrollIntoView({
+        behavior: "instant",
+        block: "start"
+      });
+
+    } else if (previous) {
+
+      previous.scrollIntoView({
+        behavior: "instant",
+        block: "center"
+      });
+
+    }
+
+  });
+
+});
+
+observer.observe(field, {
+  subtree: true,
+  attributes: true,
+  attributeFilter: ["class"]
+});
 })();
