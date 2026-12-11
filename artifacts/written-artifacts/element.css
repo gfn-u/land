@@ -7,7 +7,7 @@
 */
 
 .written-artifact {
-  --written-paper: #eee5d6;
+  --written-paper: #eee8dc;
   --written-ink: #302d28;
   --written-cover: #25282c;
   --written-cover-ink: #f4f1e8;
@@ -16,13 +16,20 @@
   --written-body: "EB Garamond", serif;
   --written-mono: "IBM Plex Mono", monospace;
 
-  --written-reading-width: 680px;
+  --written-reading-width: 580px;
   --written-cover-ratio: 2 / 3;
 
   position: relative;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
+
+  background: var(--written-paper);
+  color: var(--written-ink);
+
+  border: 1px solid rgba(37,34,31,.15);
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 /* The contracted artifact */
@@ -38,14 +45,14 @@
   aspect-ratio: var(--written-cover-ratio);
   padding: 8%;
 
+  container-type: inline-size;
+
   background: var(--written-cover);
   color: var(--written-cover-ink);
 
   text-align: center;
   overflow: hidden;
   cursor: pointer;
-
-  container-type: inline-size;
 }
 
 .written-cover-image {
@@ -59,7 +66,7 @@
   margin: 0;
 
   font-family: var(--written-display);
-  font-size: clamp(.85rem, 12cqi, 3rem);
+  font-size: clamp(.85rem, 11cqi, 2rem);
   font-weight: 400;
   line-height: 1.08;
 }
@@ -68,7 +75,7 @@
   margin: 16px 0 0;
 
   font-family: var(--written-display);
-  font-size: clamp(.65rem, 7cqi, 1.1rem);
+  font-size: clamp(.65rem, 7cqi, 1rem);
   font-style: italic;
   line-height: 1.4;
 
@@ -179,5 +186,48 @@
 @media (prefers-reduced-motion: reduce) {
   .written-ending button {
     transition: none;
+  }
+}
+
+/* Expanded written artifacts */
+
+.is-expanded > .written-artifact {
+  display: flow-root;
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.is-expanded > .written-artifact > .written-cover {
+  float: left;
+  width: 34%;
+  max-width: 220px;
+
+  margin: 0 28px 20px 0;
+  aspect-ratio: var(--written-cover-ratio);
+  min-height: 0;
+
+  padding: 6%;
+  cursor: auto;
+}
+
+.is-expanded .written-manuscript {
+  padding: 0;
+  background: transparent;
+}
+
+.is-expanded .written-prose {
+  max-width: var(--written-reading-width);
+  font-size: 1.2rem;
+  line-height: 1.65;
+}
+
+.written-ending {
+  clear: both;
+}
+
+@media (max-width: 600px) {
+  .is-expanded > .written-artifact > .written-cover {
+    float: none;
+    width: 55%;
+    margin: 0 auto 28px;
   }
 }
