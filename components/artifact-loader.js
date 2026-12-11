@@ -14,7 +14,7 @@ async function loadArtifacts() {
     slots.map(async (slot) => {
       const artifact = slot.dataset.artifact;
 
-      if (!/^[a-z0-9-]+$/.test(artifact)) {
+     if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(artifact)) {
         console.error("Invalid artifact name:", artifact);
         return false;
       }
