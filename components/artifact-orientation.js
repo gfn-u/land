@@ -215,21 +215,19 @@ function combinedPosition(positions, balance = 0.5) {
   }
 
 
-  // MAKE THE SHARED ARCHITECTURE AVAILABLE
+ // MAKE THE SHARED ARCHITECTURE AVAILABLE
 
   window.GFnUOrientation = {
 
-  plane,
-  spheres,
+    plane,
+    spheres,
 
-  planarPosition,
-  sphericalPosition,
-  combinedPosition,
+    planarPosition,
+    sphericalPosition,
+    combinedPosition,
 
-  readOrientation,
-  gridPlacement
-
-};
+    readOrientation,
+    gridPlacement
 
   };
 
