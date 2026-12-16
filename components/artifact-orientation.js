@@ -131,10 +131,16 @@
 
   // READ BOTH LAYERS OF AN OBJECT
 
-  function readOrientation(element) {
+function readOrientation(element) {
 
-    const data = element.dataset;
+    const artifact = element.matches("[data-orientation]")
+      ? element
+      : element.querySelector("[data-orientation]");
 
+    const data = artifact
+      ? artifact.dataset
+      : element.dataset;
+  
     const planar = {
 
       contractionExpansion:
