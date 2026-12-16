@@ -163,6 +163,25 @@
 
   }
 
+  // COMBINED ORIENTATION
+
+function combinedPosition(positions, balance = 0.5) {
+
+  const influence = clamp(balance, 0, 1);
+
+  return {
+
+    x:
+      positions.planar.x * (1 - influence) +
+      positions.spherical.x * influence,
+
+    y:
+      positions.planar.y * (1 - influence) +
+      positions.spherical.y * influence
+
+  };
+
+}
 
   // ACCOMMODATE A PREFERRED POSITION
   // WITHIN A SCRAPBOOK GRID
@@ -200,14 +219,17 @@
 
   window.GFnUOrientation = {
 
-    plane,
-    spheres,
+  plane,
+  spheres,
 
-    planarPosition,
-    sphericalPosition,
+  planarPosition,
+  sphericalPosition,
+  combinedPosition,
 
-    readOrientation,
-    gridPlacement
+  readOrientation,
+  gridPlacement
+
+};
 
   };
 
